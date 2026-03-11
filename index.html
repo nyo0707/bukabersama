@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buka Bersama MGMP Informatika - Kab. Kediri</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* === VARIABLE WARNA TEMA RAMADHAN === */
+        :root {
+            --bg-dark: #0f0c29;
+            --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            --primary: #00d2d3; /* Tosca Cyan */
+            --secondary: #ffd700; /* Emas */
+            --accent: #ff6b6b; /* Merah coral */
+            --islamic-green: #1dd1a1;
+            --text-light: #ffffff;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* === EFEK DEKORASI LATAR BELAKANG === */
+        /* Bintang-bintang */
+        .stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 130px 80px, #fff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            animation: twinkle 4s infinite;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        /* Lampu Gantung (Lampion) */
+        .lantern {
+            position: absolute;
+            top: -20px;
+            width: 30px;
+            height: 40px;
+            background: linear-gradient(#ff9f43, #ee5253);
+            border-radius: 5px;
+            z-index: 0;
+            animation: swing 3s infinite ease-in-out;
+            box-shadow: 0 0 15px rgba(255, 159, 67, 0.6);
+        }
+        .lantern::before { content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 10px solid #ffd700; }
+        .lantern::after { content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); width: 10px; height: 10px; background: #ffd700; border-radius: 50%; }
+        
+        @keyframes swing {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* === HEADER UTAMA === */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-container {
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--secondary);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            position: relative;
+        }
+        
+        /* Ikon Bulan Sabit di Logo */
+        .moon-icon {
+            font-size: 40px;
+            color: var(--secondary);
+            text-shadow: 0 0 10px var(--secondary);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #fff, var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-top: 10px;
+        }
+
+        /* === CONTAINER UTAMA === */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px 50px;
+        }
+
+        /* === BOX STATISTIK (GLASSMORPHISM) === */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-box {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .stat-box:hover { transform: translateY(-5px); }
+        
+        .stat-box i { font-size: 24px; color: var(--secondary); margin-bottom: 10px; }
+        .stat-box h2 { font-size: 1.8rem; margin-bottom: 5px; }
+        .stat-box p { font-size: 0.8rem; opacity: 0.8; }
+
+        /* === PANEL UTAMA (FORM & LIST) === */
+        .panel {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+
+        .panel-title {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* === FORM INPUT === */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            color: #ccc;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(0,0,0,0.3);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 210, 211, 0.3);
+        }
+
+        /* === TOMBOL === */
+        .btn-main {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(45deg, var(--secondary), #ff9f43);
+            color: #000;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-main:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* === TABEL KEHADIRAN === */
+        .table-container {
+            overflow-x: auto;
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        th { color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+        td { font-size: 0.9rem; }
+        
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-hadir { background: rgba(29, 209, 161, 0.2); color: var(--islamic-green); }
+        .badge-belum { background: rgba(255, 107, 107, 0.2); color: var(--accent); }
+
+        .btn-action {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            color: white;
+        }
+        .btn-hadir { background: var(--islamic-green); }
+        .btn-batal { background: var(--accent); }
+
+        /* === FOOTER === */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.8rem;
+            position: relative;
+        }
+        /* Siluet Masjid di Footer */
+        .masjid-silhouette {
+            width: 100%;
+            height: 60px;
+            background: #000;
+            -webkit-mask: url('https://cdn.vectorstock.com/i/500p/14/84/mosque-silhouette-vector-21458484.avif') center bottom / contain no-repeat; /* Fallback gak usah pake mask dulu, pakai gradient aja biar gampang */
+            /* Sederhanakan pakai border atas saja */
+            border-top: 2px solid rgba(255,215,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .stats-container { grid-template-columns: 1fr 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            table { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dekorasi Latar -->
+    <div class="stars"></div>
+    <!-- Lampu Gantung -->
+    <div class="lantern" style="left: 10%; top: 20px;"></div>
+    <div class="lantern" style="left: 30%; top: 50px; animation-delay: 1s;"></div>
+    <div class="lantern" style="right: 30%; top: 30px; animation-delay: 2s;"></div>
+    <div class="lantern" style="right: 10%; top: 60px;"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <i class="fas fa-moon moon-icon"></i>
+        </div>
+        <h1>BUKA BERSAMA</h1>
+        <div class="subtitle">MGMP INFORMATIKA KABUPATEN KEDIRI</div>
+        <div class="arabic-text">رمضان كريم</div>
+        <p style="margin-top: 10px; opacity: 0.7;">Ramadhan 1446 H</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Statistik Realtime -->
+        <div class="stats-container">
+            <div class="stat-box">
+                <i class="fas fa-users"></i>
+                <h2 id="stat-hadir">0</h2>
+                <p>Hadir</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-male"></i>
+                <h2 id="stat-istri">0</h2>
+                <p>Istri</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-child"></i>
+                <h2 id="stat-anak">0</h2>
+                <p>Anak</p>
+            </div>
+            <div class="stat-box" style="background: rgba(255, 215, 0, 0.2);">
+                <i class="fas fa-utensils"></i>
+                <h2 id="stat-total">0</h2>
+                <p>Total Porsi</p>
+            </div>
+        </div>
+
+        <!-- Form Pendaftaran -->
+        <div class="panel">
+            <div class="panel-title">
+                <i class="fas fa-user-plus"></i> Form Kehadiran & Keluarga
+            </div>
+            <form id="formKehadiran" onsubmit="return tambahPeserta(event)">
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" id="inputNama" required placeholder="Nama Sesuai KK">
+                    </div>
+                    <div class="input-group">
+                        <label>Sekolah</label>
+                        <input type="text" id="inputSekolah" required placeholder="Asal Sekolah">
+                    </div>
+                </div>
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="input-group">
+                        <label>Jumlah Istri yang Ikut</label>
+                        <input type="number" id="inputIstri" value="0" min="0" max="4">
+                    </div>
+                    <div class="input-group">
+                        <label>Jumlah Anak yang Ikut</label>
+                        <input type="number" id="inputAnak" value="0" min="0">
+                    </div>
+                </div>
+                <button type="submit" class="btn-main">
+                    <i class="fas fa-check-circle"></i> Konfirmasi Kehadiran
+                </button>
+            </form>
+        </div>
+
+        <!-- Daftar Hadir -->
+        <div class="panel">
+            <div class="panel-title">
+                <i class="fas fa-list-check"></i> Daftar Kehadiran
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>Sekolah</th>
+                            <th style="text-align:center;">Istri</th>
+                            <th style="text-align:center;">Anak</th>
+                            <th style="text-align:center;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelBody">
+                        <!-- Data akan diisi JS -->
+                        <tr>
+                            <td colspan="6" style="text-align:center; opacity:0.5;">Belum ada peserta yang mendaftar</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="masjid-silhouette"></div>
+        <p>&copy; 2024 MGMP Informatika Kabupaten Kediri</p>
+        <p>Taqobbalallahu minna wa minkum</p>
+    </footer>
+
+    <script>
+        // Database Sementara
+        let peserta = [];
+        let no = 0;
+
+        function tambahPeserta(e) {
+            e.preventDefault();
+
+            let nama = document.getElementById('inputNama').value;
+            let sekolah = document.getElementById('inputSekolah').value;
+            let istri = parseInt(document.getElementById('inputIstri').value) || 0;
+            let anak = parseInt(document.getElementById('inputAnak').value) || 0;
+
+            no++;
+            
+            // Tambah ke array
+            peserta.push({ no, nama, sekolah, istri, anak, status: 'Hadir' });
+
+            // Refresh Tabel
+            renderTabel();
+            
+            // Update Statistik
+            updateStats();
+
+            // Reset Form
+            document.getElementById('formKehadiran').reset();
+            document.getElementById('inputIstri').value = "0";
+            document.getElementById('inputAnak').value = "0";
+        }
+
+        function renderTabel() {
+            let tbody = document.getElementById('tabelBody');
+            tbody.innerHTML = ""; // Kosongkan dulu
+
+            if(peserta.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; opacity:0.5;">Belum ada peserta</td></tr>`;
+                return;
+            }
+
+            peserta.forEach((p, index) => {
+                let row = `
+                    <tr>
+                        <td>${p.no}</td>
+                        <td>${p.nama}</td>
+                        <td>${p.sekolah}</td>
+                        <td style="text-align:center;">${p.istri}</td>
+                        <td style="text-align:center;">${p.anak}</td>
+                        <td style="text-align:center;">
+                            <span class="badge badge-hadir">Terkonfirmasi</span>
+                            <button class="btn-action btn-batal" onclick="hapusPeserta(${index})" style="margin-left:5px;">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function hapusPeserta(index) {
+            if(confirm('Yakin ingin membatalkan kehadiran peserta ini?')) {
+                peserta.splice(index, 1);
+                // Re-index nomor urut
+                peserta.forEach((p, i) => p.no = i + 1);
+                no = peserta.length;
+                renderTabel();
+                updateStats();
+            }
+        }
+
+        function updateStats() {
+            let totalHadir = peserta.length;
+            let totalIstri = 0;
+            let totalAnak = 0;
+
+            peserta.forEach(p => {
+                totalIstri += p.istri;
+                totalAnak += p.anak;
+            });
+
+            let totalPorsi = totalHadir + totalIstri + totalAnak;
+
+            // Animasi angka (simple version)
+            document.getElementById('stat-hadir').innerText = totalHadir;
+            document.getElementById('stat-istri').innerText = totalIstri;
+            document.getElementById('stat-anak').innerText = totalAnak;
+            document.getElementById('stat-total').innerText = totalPorsi;
+        }
+    </script>
+</body>
+</html>
