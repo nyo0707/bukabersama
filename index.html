@@ -7,24 +7,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
     <style>
-        /* === VARIABLE WARNA TEMA RAMADHAN === */
         :root {
             --bg-dark: #0f0c29;
             --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-            --primary: #00d2d3; /* Tosca Cyan */
-            --secondary: #ffd700; /* Emas */
-            --accent: #ff6b6b; /* Merah coral */
-            --islamic-green: #1dd1a1;
+            --primary: #00d2d3;
+            --secondary: #ffd700;
+            --accent: #ff6b6b;
+            --islamic-green: #27ae60;
             --text-light: #ffffff;
             --glass: rgba(255, 255, 255, 0.1);
             --glass-border: rgba(255, 255, 255, 0.2);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Poppins', sans-serif;
@@ -35,266 +30,151 @@
             position: relative;
         }
 
-        /* === EFEK DEKORASI LATAR BELAKANG === */
-        /* Bintang-bintang */
-        .stars {
+        /* === ANIMASI KETUPAT (SVG) === */
+        .ketupat-decoration {
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1;
+            z-index: 0;
+            opacity: 0.6;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
+            animation: floatRotate 20s infinite linear;
+        }
+        .ketupat-1 { top: 20%; left: 5%; width: 60px; animation-duration: 25s; }
+        .ketupat-2 { top: 50%; right: 10%; width: 80px; animation-duration: 30s; animation-delay: -5s; }
+        .ketupat-3 { bottom: 15%; left: 15%; width: 50px; animation-duration: 22s; animation-delay: -10s; }
+        .ketupat-4 { top: 10%; right: 20%; width: 40px; animation-duration: 28s; }
+
+        @keyframes floatRotate {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+            100% { transform: translateY(0px) rotate(360deg); }
+        }
+
+        /* === MUSIK PLAYER BUTTON === */
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--secondary), #ff9f43);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            transition: transform 0.2s;
+            border: 2px solid white;
+            color: #000;
+        }
+        .music-btn:hover { transform: scale(1.1); }
+        .music-btn i { font-size: 20px; }
+
+        /* === STYLES SEBELUMNYA (PENYESUAIAN) === */
+        .stars {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
             background-image: 
                 radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
                 radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
                 radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
-                radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
-                radial-gradient(2px 2px at 130px 80px, #fff, rgba(0,0,0,0));
-            background-repeat: repeat;
+                radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0));
             background-size: 200px 200px;
             animation: twinkle 4s infinite;
         }
+        @keyframes twinkle { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
 
-        @keyframes twinkle {
-            0% { opacity: 0.5; }
-            50% { opacity: 1; }
-            100% { opacity: 0.5; }
-        }
-
-        /* Lampu Gantung (Lampion) */
         .lantern {
-            position: absolute;
-            top: -20px;
-            width: 30px;
-            height: 40px;
-            background: linear-gradient(#ff9f43, #ee5253);
-            border-radius: 5px;
-            z-index: 0;
+            position: absolute; top: -20px; width: 30px; height: 40px;
+            background: linear-gradient(#ff9f43, #ee5253); border-radius: 5px; z-index: 0;
             animation: swing 3s infinite ease-in-out;
             box-shadow: 0 0 15px rgba(255, 159, 67, 0.6);
         }
         .lantern::before { content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 10px solid #ffd700; }
         .lantern::after { content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); width: 10px; height: 10px; background: #ffd700; border-radius: 50%; }
-        
-        @keyframes swing {
-            0%, 100% { transform: rotate(-5deg); }
-            50% { transform: rotate(5deg); }
-        }
+        @keyframes swing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
 
-        /* === HEADER UTAMA === */
-        header {
-            text-align: center;
-            padding: 60px 20px 40px;
-            position: relative;
-            z-index: 1;
-        }
+        header { text-align: center; padding: 60px 20px 40px; position: relative; z-index: 1; }
+        .logo-container { width: 100px; height: 100px; background: rgba(255,255,255,0.1); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; border: 3px solid var(--secondary); box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); }
+        .moon-icon { font-size: 40px; color: var(--secondary); text-shadow: 0 0 10px var(--secondary); }
+        h1 { font-size: 2.5rem; font-weight: 700; background: linear-gradient(to right, #fff, var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+        .subtitle { font-size: 1.1rem; color: var(--primary); font-weight: 500; letter-spacing: 1px; }
+        .arabic-text { font-family: 'Amiri', serif; font-size: 2rem; color: var(--secondary); margin-top: 10px; }
 
-        .logo-container {
-            width: 100px;
-            height: 100px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 50%;
-            margin: 0 auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 3px solid var(--secondary);
-            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
-            position: relative;
-        }
-        
-        /* Ikon Bulan Sabit di Logo */
-        .moon-icon {
-            font-size: 40px;
-            color: var(--secondary);
-            text-shadow: 0 0 10px var(--secondary);
-        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px 50px; }
 
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            background: linear-gradient(to right, #fff, var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            font-size: 1.1rem;
-            color: var(--primary);
-            font-weight: 500;
-            letter-spacing: 1px;
-        }
-
-        .arabic-text {
-            font-family: 'Amiri', serif;
-            font-size: 2rem;
-            color: var(--secondary);
-            margin-top: 10px;
-        }
-
-        /* === CONTAINER UTAMA === */
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 20px 50px;
-        }
-
-        /* === BOX STATISTIK (GLASSMORPHISM) === */
-        .stats-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 15px;
-            margin-bottom: 30px;
-        }
-
-        .stat-box {
-            background: var(--glass);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            padding: 20px;
-            border-radius: 15px;
-            text-align: center;
-            transition: transform 0.3s;
-        }
+        .stats-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .stat-box { background: var(--glass); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); padding: 20px; border-radius: 15px; text-align: center; transition: transform 0.3s; }
         .stat-box:hover { transform: translateY(-5px); }
-        
         .stat-box i { font-size: 24px; color: var(--secondary); margin-bottom: 10px; }
         .stat-box h2 { font-size: 1.8rem; margin-bottom: 5px; }
         .stat-box p { font-size: 0.8rem; opacity: 0.8; }
 
-        /* === PANEL UTAMA (FORM & LIST) === */
-        .panel {
-            background: var(--glass);
-            backdrop-filter: blur(15px);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            margin-bottom: 30px;
-        }
+        .panel { background: var(--glass); backdrop-filter: blur(15px); border: 1px solid var(--glass-border); border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); margin-bottom: 30px; }
+        .panel-title { font-size: 1.2rem; color: var(--secondary); margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; display: flex; align-items: center; gap: 10px; }
 
-        .panel-title {
-            font-size: 1.2rem;
-            color: var(--secondary);
-            margin-bottom: 20px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+        .form-row { display: grid; grid-template-columns: 1fr; gap: 15px; margin-bottom: 15px; }
+        .input-group label { display: block; font-size: 0.85rem; margin-bottom: 5px; color: #ccc; }
+        .input-group input, .input-group select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.3); color: white; font-family: 'Poppins', sans-serif; }
+        .input-group input:focus, .input-group select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 10px rgba(0, 210, 211, 0.3); }
 
-        /* === FORM INPUT === */
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 15px;
-            margin-bottom: 15px;
-        }
+        .btn-main { width: 100%; padding: 14px; border: none; border-radius: 8px; background: linear-gradient(45deg, var(--secondary), #ff9f43); color: #000; font-weight: 700; font-size: 1rem; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-main:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4); }
 
-        .input-group label {
-            display: block;
-            font-size: 0.85rem;
-            margin-bottom: 5px;
-            color: #ccc;
-        }
-
-        .input-group input, .input-group select {
-            width: 100%;
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid rgba(255,255,255,0.2);
-            background: rgba(0,0,0,0.3);
-            color: white;
-            font-family: 'Poppins', sans-serif;
-        }
-        .input-group input:focus, .input-group select:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 10px rgba(0, 210, 211, 0.3);
-        }
-
-        /* === TOMBOL === */
-        .btn-main {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 8px;
-            background: linear-gradient(45deg, var(--secondary), #ff9f43);
-            color: #000;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .btn-main:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
-        }
-
-        /* === TABEL KEHADIRAN === */
-        .table-container {
-            overflow-x: auto;
-        }
         table { width: 100%; border-collapse: collapse; margin-top: 10px; }
         th, td { padding: 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); }
         th { color: var(--primary); font-weight: 600; font-size: 0.9rem; }
         td { font-size: 0.9rem; }
-        
-        .badge {
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
         .badge-hadir { background: rgba(29, 209, 161, 0.2); color: var(--islamic-green); }
-        .badge-belum { background: rgba(255, 107, 107, 0.2); color: var(--accent); }
+        .btn-action { padding: 5px 10px; border: none; border-radius: 5px; cursor: pointer; font-size: 0.8rem; color: white; background: var(--accent); }
 
-        .btn-action {
-            padding: 5px 10px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 0.8rem;
-            color: white;
-        }
-        .btn-hadir { background: var(--islamic-green); }
-        .btn-batal { background: var(--accent); }
+        footer { text-align: center; padding: 30px; color: rgba(255,255,255,0.4); font-size: 0.8rem; border-top: 2px solid rgba(255,215,0,0.2); }
 
-        /* === FOOTER === */
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: rgba(255,255,255,0.4);
-            font-size: 0.8rem;
-            position: relative;
-        }
-        /* Siluet Masjid di Footer */
-        .masjid-silhouette {
-            width: 100%;
-            height: 60px;
-            background: #000;
-            -webkit-mask: url('https://cdn.vectorstock.com/i/500p/14/84/mosque-silhouette-vector-21458484.avif') center bottom / contain no-repeat; /* Fallback gak usah pake mask dulu, pakai gradient aja biar gampang */
-            /* Sederhanakan pakai border atas saja */
-            border-top: 2px solid rgba(255,215,0,0.2);
-            margin-bottom: 20px;
-        }
-
-        /* Responsive */
         @media (max-width: 600px) {
             h1 { font-size: 1.8rem; }
-            .stats-container { grid-template-columns: 1fr 1fr; }
             .form-row { grid-template-columns: 1fr; }
-            table { font-size: 0.8rem; }
         }
     </style>
 </head>
 <body>
 
+    <!-- Audio Element (Ganti src dengan file musik Anda) -->
+    <!-- Cara Pakai: Simpan file musik nama 'ramadhan.mp3' di folder yang sama dengan file ini -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        <!-- Jika Anda punya file lokal, ganti src di atas menjadi "ramadhan.mp3" -->
+    </audio>
+
+    <!-- Floating Music Button -->
+    <div class="music-btn" onclick="toggleMusic()" id="musicBtn">
+        <i class="fas fa-music"></i>
+    </div>
+
+    <!-- Dekorasi Ketupat SVG -->
+    <svg class="ketupat-decoration ketupat-1" viewBox="0 0 100 100">
+        <path d="M50 0 L100 50 L50 100 L0 50 Z" fill="rgba(39, 174, 96, 0.5)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+        <path d="M50 10 L90 50 L50 90 L10 50 Z" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+        <path d="M50 25 L75 50 L50 75 L25 50 Z" fill="rgba(39, 174, 96, 0.8)"/>
+    </svg>
+    
+    <svg class="ketupat-decoration ketupat-2" viewBox="0 0 100 100">
+        <path d="M50 0 L100 50 L50 100 L0 50 Z" fill="rgba(39, 174, 96, 0.5)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+        <path d="M50 25 L75 50 L50 75 L25 50 Z" fill="rgba(39, 174, 96, 0.8)"/>
+    </svg>
+
+    <svg class="ketupat-decoration ketupat-3" viewBox="0 0 100 100">
+        <path d="M50 0 L100 50 L50 100 L0 50 Z" fill="rgba(39, 174, 96, 0.5)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+        <path d="M50 25 L75 50 L50 75 L25 50 Z" fill="rgba(39, 174, 96, 0.8)"/>
+    </svg>
+
+    <svg class="ketupat-decoration ketupat-4" viewBox="0 0 100 100">
+        <path d="M50 0 L100 50 L50 100 L0 50 Z" fill="rgba(39, 174, 96, 0.5)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+        <path d="M50 25 L75 50 L50 75 L25 50 Z" fill="rgba(39, 174, 96, 0.8)"/>
+    </svg>
+
     <!-- Dekorasi Latar -->
     <div class="stars"></div>
-    <!-- Lampu Gantung -->
     <div class="lantern" style="left: 10%; top: 20px;"></div>
     <div class="lantern" style="left: 30%; top: 50px; animation-delay: 1s;"></div>
     <div class="lantern" style="right: 30%; top: 30px; animation-delay: 2s;"></div>
@@ -321,7 +201,7 @@
                 <p>Hadir</p>
             </div>
             <div class="stat-box">
-                <i class="fas fa-male"></i>
+                <i class="fas fa-female"></i>
                 <h2 id="stat-istri">0</h2>
                 <p>Istri</p>
             </div>
@@ -387,7 +267,6 @@
                         </tr>
                     </thead>
                     <tbody id="tabelBody">
-                        <!-- Data akan diisi JS -->
                         <tr>
                             <td colspan="6" style="text-align:center; opacity:0.5;">Belum ada peserta yang mendaftar</td>
                         </tr>
@@ -398,18 +277,35 @@
 
     </div>
 
-    <!-- Footer -->
     <footer>
-        <div class="masjid-silhouette"></div>
         <p>&copy; 2024 MGMP Informatika Kabupaten Kediri</p>
         <p>Taqobbalallahu minna wa minkum</p>
     </footer>
 
     <script>
-        // Database Sementara
         let peserta = [];
         let no = 0;
 
+        // === LOGIKA MUSIK ===
+        const bgMusic = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicBtn.innerHTML = '<i class="fas fa-music"></i>'; // Ganti ikon jadi mute/play
+                isPlaying = false;
+            } else {
+                bgMusic.play().catch(e => {
+                    console.log("Autoplay blocked, user interacted now.");
+                });
+                musicBtn.innerHTML = '<i class="fas fa-pause"></i>'; // Ganti ikon jadi pause
+                isPlaying = true;
+            }
+        }
+
+        // === LOGIKA APLIKASI ===
         function tambahPeserta(e) {
             e.preventDefault();
 
@@ -419,17 +315,10 @@
             let anak = parseInt(document.getElementById('inputAnak').value) || 0;
 
             no++;
-            
-            // Tambah ke array
             peserta.push({ no, nama, sekolah, istri, anak, status: 'Hadir' });
-
-            // Refresh Tabel
             renderTabel();
-            
-            // Update Statistik
             updateStats();
 
-            // Reset Form
             document.getElementById('formKehadiran').reset();
             document.getElementById('inputIstri').value = "0";
             document.getElementById('inputAnak').value = "0";
@@ -437,7 +326,7 @@
 
         function renderTabel() {
             let tbody = document.getElementById('tabelBody');
-            tbody.innerHTML = ""; // Kosongkan dulu
+            tbody.innerHTML = ""; 
 
             if(peserta.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; opacity:0.5;">Belum ada peserta</td></tr>`;
@@ -454,7 +343,7 @@
                         <td style="text-align:center;">${p.anak}</td>
                         <td style="text-align:center;">
                             <span class="badge badge-hadir">Terkonfirmasi</span>
-                            <button class="btn-action btn-batal" onclick="hapusPeserta(${index})" style="margin-left:5px;">
+                            <button class="btn-action" onclick="hapusPeserta(${index})" style="margin-left:5px;">
                                 <i class="fas fa-times"></i>
                             </button>
                         </td>
@@ -467,7 +356,6 @@
         function hapusPeserta(index) {
             if(confirm('Yakin ingin membatalkan kehadiran peserta ini?')) {
                 peserta.splice(index, 1);
-                // Re-index nomor urut
                 peserta.forEach((p, i) => p.no = i + 1);
                 no = peserta.length;
                 renderTabel();
@@ -487,7 +375,6 @@
 
             let totalPorsi = totalHadir + totalIstri + totalAnak;
 
-            // Animasi angka (simple version)
             document.getElementById('stat-hadir').innerText = totalHadir;
             document.getElementById('stat-istri').innerText = totalIstri;
             document.getElementById('stat-anak').innerText = totalAnak;
